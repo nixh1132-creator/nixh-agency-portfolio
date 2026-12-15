@@ -225,6 +225,47 @@ function renderAdminProjects() {
   });
 }
 
+let uploadPreviewUrl = null;
+$('imageFile').addEventListener('change', () => {
+  const file = $('imageFile').files[0];
+  const preview = $('uploadPreview');
+  if (uploadPreviewUrl) URL.revokeObjectURL(uploadPreviewUrl);
+  uploadPreviewUrl = null;
+  if (!file) {
+    preview.hidden = true;
+    return;
+  }
+  const allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/avif'];
+  if (!allowedTypes.includes(file.type)) {
+    $('adminMessage').textContent = 'Please choose a JPG, PNG, WEBP or AVIF image.';
+    $('imageFile').value = '';
+    preview.hidden = true;
+    return;
+  }
+  if (file.size > 10 * 1024 * 1024) {
+    $('adminMessage').textContent = 'Image must be 10 MB or smaller.';
+    $('imageFile').value = '';
+    preview.hidden = true;
+    return;
+  }
+  uploadPreviewUrl = URL.createObjectURL(file);
+  const image = new Image();
+  image.onload = () => {
+    $('uploadPreviewImage').src = uploadPreviewUrl;
+    $('uploadPreviewName').textContent = file.name;
+    $('uploadPreviewDetails').textContent =
+      image.naturalWidth + ' × ' + image.naturalHeight + ' px · ' + (file.size / 1024 / 1024).toFixed(2) + ' MB';
+    preview.hidden = false;
+  };
+  image.onerror = () => {
+    $('adminMessage').textContent = 'This image could not be read. Choose another file.';
+    $('imageFile').value = '';
+    preview.hidden = true;
+  };
+  image.src = uploadPreviewUrl;
+  $('adminMessage').textContent = '';
+});
+
 $('uploadForm').addEventListener('submit', async event => {
   event.preventDefault();
   if (!session) return;
