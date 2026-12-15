@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261215a">
+  <link rel="stylesheet" href="styles.css?v=20261215b">
 </head>
 <body>
   <header class="site-header">
@@ -244,6 +244,11 @@
             <input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp,image/avif" required>
             <span>JPG, PNG, WEBP or AVIF · maximum 10 MB</span>
           </label>
+          <div class="upload-preview" id="uploadPreview" hidden>
+            <img id="uploadPreviewImage" alt="Selected design preview">
+            <div><b id="uploadPreviewName"></b><span id="uploadPreviewDetails"></span></div>
+          </div>
+          <p class="upload-tip">Tip: portrait artwork (4:5) works best in the portfolio grid. Upload the original, sharp image—not a screenshot of the design app.</p>
           <label class="check-row"><input id="featured" type="checkbox"> Feature this project</label>
           <button class="button button-dark full" type="submit">Publish to portfolio <span>↑</span></button>
         </form>
@@ -257,6 +262,6 @@
     </section>
   </div>
 
-  <script type="module" src="app.js?v=20261215a"></script>
+  <script type="module" src="app.js?v=20261215b"></script>
 </body>
 </html>
