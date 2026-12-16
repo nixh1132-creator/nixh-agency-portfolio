@@ -11,7 +11,7 @@ Public portfolio and private image-upload dashboard for NiXh Agency.
 - The same version and build identifiers are exposed in the page metadata and the live document's `data-app-version`, `data-app-build-date`, and `data-app-build-id` attributes.
 
 ## Live website
-https://nixh1132-creator.github.io/nixh-studio-portfolio/
+https://nixh1132-creator.github.io/nixh-agency-portfolio/
 
 ## Upload-ready setup
 - Public portfolio: GitHub Pages
