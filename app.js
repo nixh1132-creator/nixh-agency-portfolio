@@ -57,7 +57,17 @@ async function loadProjects() {
     return;
   }
 
-  projects = data || [];
+  // The portfolio was seeded in two passes. Collapse duplicate public image URLs,
+  // preferring the entry that has a tracked asset path, so cards/admin rows stay unique.
+  const uniqueProjects = new Map();
+  for (const project of (data || [])) {
+    const key = project.image_url || (String(project.title || '').toLowerCase() + '|' + String(project.category || '').toLowerCase());
+    const existing = uniqueProjects.get(key);
+    if (!existing || (!existing.image_path && project.image_path)) {
+      uniqueProjects.set(key, project);
+    }
+  }
+  projects = Array.from(uniqueProjects.values());
   renderProjects();
   if (session) renderAdminProjects();
 }
@@ -314,7 +324,8 @@ async function deleteProject(id) {
     return;
   }
 
-  if (project.image_path) {
+  // GitHub-hosted concept artwork lives in the repository, not Supabase Storage.
+  if (project.image_path && !project.image_path.startsWith('assets/portfolio/')) {
     await supabase.storage.from('nixh-portfolio').remove([project.image_path]);
   }
   await loadProjects();
