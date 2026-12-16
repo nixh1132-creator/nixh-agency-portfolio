@@ -63,19 +63,24 @@ async function loadProjects() {
 }
 
 function renderProjects() {
-  const source = [
-    ...projects.map(project => ({ ...project, isConcept: false })),
-    ...conceptProjects.map(project => ({ ...project, isConcept: true }))
-  ];
+  const source = projects.length
+    ? projects.map(project => ({
+        ...project,
+        isConcept: String(project.description || '').startsWith('Studio concept —')
+      }))
+    : conceptProjects.map(project => ({ ...project, isConcept: true }));
   const list = activeCategory === 'All'
     ? source
     : source.filter(project => project.category === activeCategory);
 
   $('allCount').textContent = String(source.length).padStart(2, '0');
-  $('workCount').textContent = String(projects.length).padStart(2, '0') +
-    ' LIVE PROJECTS + ' + String(conceptProjects.length).padStart(2, '0') + ' CONCEPTS';
+  $('workCount').textContent = projects.length
+    ? String(projects.length).padStart(2, '0') + ' PORTFOLIO PROJECTS'
+    : String(conceptProjects.length).padStart(2, '0') + ' PREVIEW CONCEPTS';
   if ($('projectNote')) {
-    $('projectNote').textContent = 'Studio concepts are self-initiated fictional samples. Any uploaded client work appears alongside them and is shown separately.';
+    $('projectNote').textContent = projects.length
+      ? 'Self-initiated fictional studio concepts are labelled clearly. Client work will be identified separately.'
+      : 'Preview concepts are self-initiated fictional samples. They are not commissioned client work.';
   }
 
   if (!list.length) {
@@ -84,10 +89,12 @@ function renderProjects() {
   }
 
   $('projectGrid').innerHTML = list.map((project, index) => {
-    const visual = project.isConcept
+    const visual = project.isConcept && project.visual
       ? '<div class="concept-art ' + project.variant + '">' + project.visual + '</div>'
       : '<img loading="lazy" src="' + escapeHtml(project.image_url) + '" alt="' + escapeHtml(project.alt_text || project.title) + '">';
-    const marker = (project.isConcept || String(project.description || '').startsWith('Studio concept —')) ? 'STUDIO CONCEPT' : (project.is_featured ? 'FEATURED PROJECT' : 'PUBLISHED WORK');
+    const marker = (project.isConcept || String(project.description || '').startsWith('Studio concept —'))
+      ? 'STUDIO CONCEPT'
+      : (project.is_featured ? 'FEATURED PROJECT' : 'PUBLISHED WORK');
     return '<article class="project-card">' +
       '<div class="project-image">' + visual +
       '<span class="project-number">' + String(index + 1).padStart(2, '0') + ' · ' + marker + '</span></div>' +
