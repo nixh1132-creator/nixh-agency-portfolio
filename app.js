@@ -87,7 +87,7 @@ function renderProjects() {
     const visual = project.isConcept
       ? '<div class="concept-art ' + project.variant + '">' + project.visual + '</div>'
       : '<img loading="lazy" src="' + escapeHtml(project.image_url) + '" alt="' + escapeHtml(project.alt_text || project.title) + '">';
-    const marker = project.isConcept ? 'STUDIO CONCEPT' : (project.is_featured ? 'FEATURED PROJECT' : 'PUBLISHED WORK');
+    const marker = (project.isConcept || String(project.description || '').startsWith('Studio concept —')) ? 'STUDIO CONCEPT' : (project.is_featured ? 'FEATURED PROJECT' : 'PUBLISHED WORK');
     return '<article class="project-card">' +
       '<div class="project-image">' + visual +
       '<span class="project-number">' + String(index + 1).padStart(2, '0') + ' · ' + marker + '</span></div>' +
