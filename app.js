@@ -5,6 +5,13 @@ const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_7vlLrxqvToCgPBuUsrxN7w_w2ioIgJe
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const $ = id => document.getElementById(id);
 
+const APP_VERSION = '1.0.0';
+const APP_BUILD_DATE = '2026-12-16';
+const APP_BUILD_ID = 'NIXH-AGENCY-1.0.0-20261216-001';
+document.documentElement.dataset.appVersion = APP_VERSION;
+document.documentElement.dataset.appBuildDate = APP_BUILD_DATE;
+document.documentElement.dataset.appBuildId = APP_BUILD_ID;
+
 let projects = [];
 let activeCategory = 'All';
 let session = null;
@@ -153,7 +160,7 @@ function closeAdmin() {
 function showLogin() {
   $('loginForm').hidden = false;
   $('adminPanel').hidden = true;
-  $('adminTitle').textContent = 'Studio login';
+  $('adminTitle').textContent = 'Agency login';
   $('adminHint').textContent = 'Sign in to manage your portfolio.';
 }
 
@@ -173,7 +180,7 @@ async function verifyAdmin() {
 
   if (error || !data) {
     await supabase.auth.signOut();
-    $('modalMessage').textContent = 'This account is not authorised for studio access.';
+    $('modalMessage').textContent = 'This account is not authorised for agency access.';
     showLogin();
     return;
   }
@@ -181,8 +188,8 @@ async function verifyAdmin() {
   session = user;
   $('loginForm').hidden = true;
   $('adminPanel').hidden = false;
-  $('adminEmail').textContent = user.email || 'Studio admin';
-  $('adminTitle').textContent = 'Your studio';
+  $('adminEmail').textContent = user.email || 'Agency admin';
+  $('adminTitle').textContent = 'Your agency';
   $('adminHint').textContent = 'Upload a finished design and publish it to your portfolio.';
   renderAdminProjects();
 }
