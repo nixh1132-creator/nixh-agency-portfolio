@@ -85,12 +85,10 @@ function renderProjects() {
 
   $('allCount').textContent = String(source.length).padStart(2, '0');
   $('workCount').textContent = projects.length
-    ? String(projects.length).padStart(2, '0') + ' PORTFOLIO PROJECTS'
+    ? String(projects.length).padStart(2, '0') + ' STUDIO CONCEPTS'
     : String(conceptProjects.length).padStart(2, '0') + ' PREVIEW CONCEPTS';
   if ($('projectNote')) {
-    $('projectNote').textContent = projects.length
-      ? 'Self-initiated fictional studio concepts are labelled clearly. Client work will be identified separately.'
-      : 'Preview concepts are self-initiated fictional samples. They are not commissioned client work.';
+    $('projectNote').textContent = 'All displayed samples are self-initiated fictional studio concepts, not commissioned client work. Real client work will be identified separately.';
   }
 
   if (!list.length) {
@@ -112,7 +110,7 @@ function renderProjects() {
       '<p>' + escapeHtml(project.category) + '</p>' +
       (project.deliverable ? '<span class="project-deliverable">' + escapeHtml(project.deliverable) + '</span>' : '') +
       '</div><span class="project-arrow">↗</span></div>' +
-      (project.description ? '<p class="project-description">' + escapeHtml(project.description) + '</p>' : '') +
+      (project.description ? '<p class="project-description">' + escapeHtml(String(project.description).replace(/^Studio concept\\s+—\\s*/i, '')) + '</p>' : '') +
       '</article>';
   }).join('');
 }
