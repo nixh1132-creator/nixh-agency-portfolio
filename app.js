@@ -1,13 +1,13 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.57.0';
 
-const SUPABASE_URL = 'https://bfcceiptieklucijmkfd.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_7vlLrxqvToCgPBuUsrxN7w_w2ioIgJe';
+const SUPABASE_URL = 'https://gkjuzaxduwqcfhrstyoz.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Vgzk3Z-IVMeqEse';
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const $ = id => document.getElementById(id);
 
-const APP_VERSION = '1.0.0';
-const APP_BUILD_DATE = '2026-12-16';
-const APP_BUILD_ID = 'NIXH-AGENCY-1.0.0-20261216-001';
+const APP_VERSION = '1.0.1';
+const APP_BUILD_DATE = '2026-12-17';
+const APP_BUILD_ID = 'NIXH-AGENCY-1.0.1-20261217-001';
 document.documentElement.dataset.appVersion = APP_VERSION;
 document.documentElement.dataset.appBuildDate = APP_BUILD_DATE;
 document.documentElement.dataset.appBuildId = APP_BUILD_ID;
