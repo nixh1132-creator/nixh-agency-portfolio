@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.0.2] - 2026-12-17
+- Fixed the NiXh Agency Supabase publishable API key configuration.
+- Updated the app cache-buster and build metadata.
+
 All notable changes to NiXh Agency are documented here.
 
 ## [1.0.1] - 2026-12-17
