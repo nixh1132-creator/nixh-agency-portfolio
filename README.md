@@ -5,9 +5,9 @@ Public portfolio and private image-upload dashboard for NiXh Agency.
 
 ## Application version
 - Brand: **NiXh Agency**
-- App version: **1.0.0** (Semantic Versioning)
-- Build date: **2026-12-16**
-- Build ID: `NIXH-AGENCY-1.0.0-20261216-001`
+- App version: **1.0.1** (Semantic Versioning)
+- Build date: **2026-12-17**
+- Build ID: `NIXH-AGENCY-1.0.1-20261217-001`
 - The same version and build identifiers are exposed in the page metadata and the live document's `data-app-version`, `data-app-build-date`, and `data-app-build-id` attributes.
 
 ## Live website
@@ -15,6 +15,7 @@ https://nixh1132-creator.github.io/nixh-agency-portfolio/
 
 ## Upload-ready setup
 - Public portfolio: GitHub Pages
+- Dedicated Supabase project: `https://gkjuzaxduwqcfhrstyoz.supabase.co` (Mumbai region, separate from other projects)
 - Admin sign-in: Supabase Auth (email + password)
 - Project details: `public.nixh_portfolio_projects`
 - Uploaded images: public Supabase Storage bucket `nixh-portfolio`
