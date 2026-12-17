@@ -2,6 +2,18 @@
 
 All notable changes to NiXh Agency are documented here.
 
+## [1.0.1] - 2026-12-17
+
+### Changed
+- Created a dedicated Supabase project for NiXh Agency in the Mumbai region.
+- Connected the portfolio frontend to the new project's publishable API key.
+- Recreated isolated portfolio tables, admin authorization policies, and the public image bucket.
+- Copied the 16 studio concept entries into the new database and pointed their artwork URLs to the renamed GitHub Pages repository.
+
+### Preserved
+- The pre-existing Supabase project and its unrelated application data were not migrated or overwritten.
+
+
 ## [1.0.0] - 2026-12-16
 
 ### Added
