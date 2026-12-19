@@ -103,6 +103,7 @@ const imageLightbox = $('imageLightbox');
 let activeGallery = [];
 let activeGalleryIndex = 0;
 let lastProject = null;
+let lastProjectScrollY = 0;
 
 function buildCaseStudy(project) {
   const gallery = Array.isArray(project.project_gallery) && project.project_gallery.length
@@ -144,6 +145,7 @@ function buildCaseStudy(project) {
 
 function openProject(project, updateHistory = true) {
   if (!project || !caseView) return;
+  if (!caseView.classList.contains('is-open')) lastProjectScrollY = window.scrollY;
   lastProject = project;
   caseContent.innerHTML = buildCaseStudy(project);
   activeGallery = (Array.isArray(project.project_gallery) && project.project_gallery.length)
@@ -155,7 +157,7 @@ function openProject(project, updateHistory = true) {
   if (updateHistory) {
     history.pushState({projectSlug: projectSlug(project)}, '', '#project/' + projectSlug(project));
   }
-  window.scrollTo({top: 0, behavior: 'instant'});
+  caseView.scrollTop = 0;
   caseContent.querySelectorAll('[data-gallery-index]').forEach(button => {
     button.addEventListener('click', () => openLightbox(Number(button.dataset.galleryIndex)));
   });
@@ -167,11 +169,15 @@ function hideProjectView() {
   caseView.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('case-open');
   closeLightbox();
+  window.scrollTo({top: lastProjectScrollY, behavior: 'auto'});
 }
 
 function closeProjectView() {
-  if (location.hash.startsWith('#project/')) history.back();
-  else hideProjectView();
+  if (location.hash.startsWith('#project/') && history.state?.projectSlug) history.back();
+  else {
+    if (location.hash.startsWith('#project/')) history.replaceState(null, '', location.pathname + location.search + '#work');
+    hideProjectView();
+  }
 }
 
 function syncProjectRoute() {
@@ -245,11 +251,13 @@ $('menuToggle').addEventListener('click', () => {
   const nav = document.querySelector('.main-nav');
   const isOpen = nav.classList.toggle('show');
   $('menuToggle').setAttribute('aria-expanded', String(isOpen));
+  $('menuToggle').classList.toggle('is-active', isOpen);
 });
 document.querySelectorAll('.main-nav a').forEach(link => {
   link.addEventListener('click', () => {
     document.querySelector('.main-nav').classList.remove('show');
     $('menuToggle').setAttribute('aria-expanded', 'false');
+    $('menuToggle').classList.remove('is-active');
   });
 });
 
