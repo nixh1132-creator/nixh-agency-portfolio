@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.1.1] - 2026-12-19
+- Replaced both placeholder SVG gallery boards on all 12 project case studies with new 2K, 16:9 project-specific photography and mockup visuals.
+- Preserved each original primary project image and updated the gallery with 24 permanent WebP assets.
+- Updated the case-study gallery display to preserve the new 16:9 image framing on desktop and mobile.
+
 ## [1.1.0] - 2026-12-19
 - Added a clear top navigation for Home, Services, Projects, About and Contact.
 - Expanded service descriptions and the agency/about section with a transparent, professional positioning.
