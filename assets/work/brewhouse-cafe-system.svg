@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+ <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f4ead8"/><stop offset="1" stop-color="#e1cba9"/></linearGradient><pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#3b2417" stroke-opacity=".08"/></pattern></defs>
+ <rect width="1600" height="1000" fill="url(#bg)"/><rect width="1600" height="1000" fill="url(#grid)"/>
+ <text x="72" y="68" font-family="Arial,sans-serif" font-size="20" letter-spacing="6" fill="#3b2417">NIXH AGENCY / SELECTED WORK</text><text x="1528" y="68" text-anchor="end" font-family="Arial,sans-serif" font-size="18" letter-spacing="4" fill="#3b2417">IDENTITY SYSTEM / 02</text>
+ <path d="M72 92H1528" stroke="#3b2417" stroke-opacity=".38"/>
+ <text x="90" y="210" font-family="Georgia,serif" font-size="30" letter-spacing="5" fill="#8b6443">THE VISUAL IDENTITY</text>
+ <text x="86" y="390" font-family="Georgia,serif" font-size="96" font-weight="400" letter-spacing="-3" fill="#3b2417">BrewHouse</text>
+ <text x="92" y="448" font-family="Arial,sans-serif" font-size="22" letter-spacing="5" fill="#8b6443">BREWED SLOWLY. SHARED OFTEN.</text>
+ <rect x="90" y="514" width="650" height="3" fill="#3b2417" opacity=".6"/>
+ <text x="92" y="574" font-family="Arial,sans-serif" font-size="18" letter-spacing="4" fill="#3b2417">CORE PRINCIPLES</text>
+ <text x="92" y="630" font-family="Georgia,serif" font-size="37" fill="#3b2417">01  Clarity</text><text x="92" y="686" font-family="Georgia,serif" font-size="37" fill="#3b2417">02  Character</text><text x="92" y="742" font-family="Georgia,serif" font-size="37" fill="#3b2417">03  Consistency</text>
+ <text x="860" y="180" font-family="Arial,sans-serif" font-size="18" letter-spacing="4" fill="#3b2417">COLOUR PALETTE</text>
+ <rect x="860" y="220" width="134" height="170" rx="10" fill="#3b2417"/><text x="860" y="424" font-family="Arial,sans-serif" font-size="17" fill="#3b2417">#3B2417</text><rect x="1014" y="220" width="134" height="170" rx="10" fill="#8b6443"/><text x="1014" y="424" font-family="Arial,sans-serif" font-size="17" fill="#3b2417">#8B6443</text><rect x="1168" y="220" width="134" height="170" rx="10" fill="#e1cba9"/><text x="1168" y="424" font-family="Arial,sans-serif" font-size="17" fill="#3b2417">#E1CBA9</text><rect x="1322" y="220" width="134" height="170" rx="10" fill="#f4ead8"/><text x="1322" y="424" font-family="Arial,sans-serif" font-size="17" fill="#3b2417">#F4EAD8</text>
+ <text x="860" y="540" font-family="Arial,sans-serif" font-size="18" letter-spacing="4" fill="#3b2417">TYPE &amp; APPLICATION</text>
+ <rect x="860" y="580" width="304" height="292" rx="12" fill="#f4ead8" stroke="#3b2417" stroke-opacity=".24"/>
+ <text x="892" y="660" font-family="Georgia,serif" font-size="70" fill="#3b2417">Aa</text><text x="892" y="710" font-family="Arial,sans-serif" font-size="21" fill="#3b2417">DISPLAY / EDITORIAL</text><text x="892" y="780" font-family="Arial,sans-serif" font-size="30" fill="#3b2417">Aa Bb Cc 123</text>
+ <rect x="1190" y="580" width="338" height="292" rx="12" fill="#3b2417"/>
+ <circle cx="1359" cy="705" r="72" fill="#8b6443"/><circle cx="1359" cy="705" r="48" fill="#e1cba9"/><text x="1359" y="824" font-family="Arial,sans-serif" font-size="18" letter-spacing="3" text-anchor="middle" fill="#f4ead8">BRAND MARK</text>
+ <path d="M72 916H1528" stroke="#3b2417" stroke-opacity=".38"/><text x="72" y="956" font-family="Arial,sans-serif" font-size="17" letter-spacing="4" fill="#3b2417">DESIGN DIRECTION / FOOD &amp; CAFÉ</text><text x="1528" y="956" text-anchor="end" font-family="Arial,sans-serif" font-size="17" letter-spacing="4" fill="#3b2417">NIXH AGENCY / 2026</text>
+ </svg>
