@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+ <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f6f8fa"/><stop offset="1" stop-color="#d8e3e9"/></linearGradient><pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#153b62" stroke-opacity=".08"/></pattern></defs>
+ <rect width="1600" height="1000" fill="url(#bg)"/><rect width="1600" height="1000" fill="url(#grid)"/>
+ <text x="72" y="68" font-family="Arial,sans-serif" font-size="20" letter-spacing="6" fill="#153b62">NIXH AGENCY / SELECTED WORK</text><text x="1528" y="68" text-anchor="end" font-family="Arial,sans-serif" font-size="18" letter-spacing="4" fill="#153b62">IDENTITY SYSTEM / 02</text>
+ <path d="M72 92H1528" stroke="#153b62" stroke-opacity=".38"/>
+ <text x="90" y="210" font-family="Georgia,serif" font-size="30" letter-spacing="5" fill="#357eaa">THE VISUAL IDENTITY</text>
+ <text x="86" y="390" font-family="Georgia,serif" font-size="96" font-weight="400" letter-spacing="-3" fill="#153b62">Singh Beakers</text>
+ <text x="92" y="448" font-family="Arial,sans-serif" font-size="22" letter-spacing="5" fill="#357eaa">CLARITY FOR EVERY LABORATORY.</text>
+ <rect x="90" y="514" width="650" height="3" fill="#153b62" opacity=".6"/>
+ <text x="92" y="574" font-family="Arial,sans-serif" font-size="18" letter-spacing="4" fill="#153b62">CORE PRINCIPLES</text>
+ <text x="92" y="630" font-family="Georgia,serif" font-size="37" fill="#153b62">01  Clarity</text><text x="92" y="686" font-family="Georgia,serif" font-size="37" fill="#153b62">02  Character</text><text x="92" y="742" font-family="Georgia,serif" font-size="37" fill="#153b62">03  Consistency</text>
+ <text x="860" y="180" font-family="Arial,sans-serif" font-size="18" letter-spacing="4" fill="#153b62">COLOUR PALETTE</text>
+ <rect x="860" y="220" width="134" height="170" rx="10" fill="#153b62"/><text x="860" y="424" font-family="Arial,sans-serif" font-size="17" fill="#153b62">#153B62</text><rect x="1014" y="220" width="134" height="170" rx="10" fill="#357eaa"/><text x="1014" y="424" font-family="Arial,sans-serif" font-size="17" fill="#153b62">#357EAA</text><rect x="1168" y="220" width="134" height="170" rx="10" fill="#d8e3e9"/><text x="1168" y="424" font-family="Arial,sans-serif" font-size="17" fill="#153b62">#D8E3E9</text><rect x="1322" y="220" width="134" height="170" rx="10" fill="#f6f8fa"/><text x="1322" y="424" font-family="Arial,sans-serif" font-size="17" fill="#153b62">#F6F8FA</text>
+ <text x="860" y="540" font-family="Arial,sans-serif" font-size="18" letter-spacing="4" fill="#153b62">TYPE &amp; APPLICATION</text>
+ <rect x="860" y="580" width="304" height="292" rx="12" fill="#f6f8fa" stroke="#153b62" stroke-opacity=".24"/>
+ <text x="892" y="660" font-family="Georgia,serif" font-size="70" fill="#153b62">Aa</text><text x="892" y="710" font-family="Arial,sans-serif" font-size="21" fill="#153b62">DISPLAY / EDITORIAL</text><text x="892" y="780" font-family="Arial,sans-serif" font-size="30" fill="#153b62">Aa Bb Cc 123</text>
+ <rect x="1190" y="580" width="338" height="292" rx="12" fill="#153b62"/>
+ <circle cx="1359" cy="705" r="72" fill="#357eaa"/><circle cx="1359" cy="705" r="48" fill="#d8e3e9"/><text x="1359" y="824" font-family="Arial,sans-serif" font-size="18" letter-spacing="3" text-anchor="middle" fill="#f6f8fa">BRAND MARK</text>
+ <path d="M72 916H1528" stroke="#153b62" stroke-opacity=".38"/><text x="72" y="956" font-family="Arial,sans-serif" font-size="17" letter-spacing="4" fill="#153b62">DESIGN DIRECTION / BUSINESS DESIGN</text><text x="1528" y="956" text-anchor="end" font-family="Arial,sans-serif" font-size="17" letter-spacing="4" fill="#153b62">NIXH AGENCY / 2026</text>
+ </svg>
