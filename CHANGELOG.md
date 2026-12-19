@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.0.3] - 2026-12-19
+- Replaced the prior 22 demo entries in the live portfolio with 12 distinct studio-concept projects.
+- Refreshed the portfolio as a premium dark gallery with category filters and responsive four-column desktop / two-column mobile layout.
+- Added optimized WebP artwork thumbnails for branding, campaigns, product, business and digital concepts.
+
 ## [1.0.2] - 2026-12-17
 - Fixed the NiXh Agency Supabase publishable API key configuration.
 - Updated the app cache-buster and build metadata.
