@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0] - 2026-12-19
+- Added a clear top navigation for Home, Services, Projects, About and Contact.
+- Expanded service descriptions and the agency/about section with a transparent, professional positioning.
+- Replaced the prior project index with 12 image-led studio concepts and 24 project-specific vector presentation boards.
+- Added shareable per-project case-study views, image galleries, full-screen lightbox controls, design rationale, scope, palette and deliverables.
+- Improved responsive mobile navigation and the project grid.
+
 ## [1.0.3] - 2026-12-19
 - Replaced the prior 22 demo entries in the live portfolio with 12 distinct studio-concept projects.
 - Refreshed the portfolio as a premium dark gallery with category filters and responsive four-column desktop / two-column mobile layout.
