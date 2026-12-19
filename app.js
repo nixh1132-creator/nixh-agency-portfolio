@@ -5,9 +5,9 @@ const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Vgzk3Z-IVMeqEseO8kpN4A_fkb8eB8Q
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const $ = id => document.getElementById(id);
 
-const APP_VERSION = '1.1.0';
+const APP_VERSION = '1.1.1';
 const APP_BUILD_DATE = '2026-12-19';
-const APP_BUILD_ID = 'NIXH-AGENCY-1.1.0-20261219-001';
+const APP_BUILD_ID = 'NIXH-AGENCY-1.1.1-20261219-002';
 document.documentElement.dataset.appVersion = APP_VERSION;
 document.documentElement.dataset.appBuildDate = APP_BUILD_DATE;
 document.documentElement.dataset.appBuildId = APP_BUILD_ID;
