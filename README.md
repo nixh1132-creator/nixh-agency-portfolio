@@ -1,13 +1,13 @@
 # NiXh Agency Portfolio
 
-Public portfolio and private image-upload dashboard for NiXh Agency.
+Public creative-agency website, image-led project portfolio, individual case studies and private image-upload dashboard for NiXh Agency.
 
 
 ## Application version
 - Brand: **NiXh Agency**
-- App version: **1.0.3** (Semantic Versioning)
+- App version: **1.1.0** (Semantic Versioning)
 - Build date: **2026-12-19**
-- Build ID: `NIXH-AGENCY-1.0.3-20261219-001`
+- Build ID: `NIXH-AGENCY-1.1.0-20261219-001`
 - The same version and build identifiers are exposed in the page metadata and the live document's `data-app-version`, `data-app-build-date`, and `data-app-build-id` attributes.
 
 ## Live website
@@ -48,6 +48,12 @@ Use sharp, original exports—not screenshots of Canva or another editor.
 7. Confirm the new design appears in the public Work gallery.
 
 The upload interface accepts images only. Video editing, reels and motion deliverables are not offered through this portfolio uploader.
+
+## Website structure
+- Primary navigation: Home, Services, Projects, About, Contact.
+- Project cards open shareable case-study routes (`#project/<slug>`).
+- Each seeded case study includes a main artwork, a visual identity board, application mockups, challenge, approach, scope, palette and deliverables.
+- Project images can be opened in a full-screen gallery viewer with previous/next navigation.
 
 ## Portfolio categories
 - Branding
