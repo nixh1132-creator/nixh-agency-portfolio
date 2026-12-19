@@ -5,9 +5,9 @@ Public creative-agency website, image-led project portfolio, individual case stu
 
 ## Application version
 - Brand: **NiXh Agency**
-- App version: **1.1.0** (Semantic Versioning)
+- App version: **1.1.1** (Semantic Versioning)
 - Build date: **2026-12-19**
-- Build ID: `NIXH-AGENCY-1.1.0-20261219-001`
+- Build ID: `NIXH-AGENCY-1.1.1-20261219-002`
 - The same version and build identifiers are exposed in the page metadata and the live document's `data-app-version`, `data-app-build-date`, and `data-app-build-id` attributes.
 
 ## Live website
