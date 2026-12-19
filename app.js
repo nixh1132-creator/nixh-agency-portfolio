@@ -5,9 +5,9 @@ const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Vgzk3Z-IVMeqEseO8kpN4A_fkb8eB8Q
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const $ = id => document.getElementById(id);
 
-const APP_VERSION = '1.1.1';
+const APP_VERSION = '1.2.0';
 const APP_BUILD_DATE = '2026-12-19';
-const APP_BUILD_ID = 'NIXH-AGENCY-1.1.1-20261219-002';
+const APP_BUILD_ID = 'NIXH-AGENCY-1.2.0-20261219-003';
 document.documentElement.dataset.appVersion = APP_VERSION;
 document.documentElement.dataset.appBuildDate = APP_BUILD_DATE;
 document.documentElement.dataset.appBuildId = APP_BUILD_ID;
@@ -107,42 +107,58 @@ let lastProjectScrollY = 0;
 
 function buildCaseStudy(project) {
   const gallery = Array.isArray(project.project_gallery) && project.project_gallery.length
-    ? project.project_gallery
+    ? project.project_gallery.filter(item => item && item.src)
     : [{src: project.image_url, alt: project.alt_text || project.title, label: 'Project overview'}];
-  const safeGallery = gallery.filter(item => item && item.src);
-  const primary = safeGallery[0] || {src: project.image_url, alt: project.title, label: 'Project overview'};
+  const primary = gallery[0] || {src: project.image_url, alt: project.title, label: 'Project overview'};
+  const secondary = gallery.slice(1);
   const deliverables = Array.isArray(project.project_deliverables) ? project.project_deliverables : [];
   const palette = Array.isArray(project.project_palette) ? project.project_palette : [];
-  const summary = String(project.description || '').replace(/^Studio concept\\s+—\\s*/i, '');
+  const summary = String(project.description || '').replace(/^Studio concept\s+—\s*/i, '');
   const title = escapeHtml(project.title || 'Selected project');
-  const slug = projectSlug(project);
-  const scope = escapeHtml(project.project_scope || project.category || 'Creative design');
-  const galleryMarkup = safeGallery.map((item, index) =>
-    '<button type="button" class="case-gallery-item ' + (index === 0 ? 'case-gallery-main' : '') + '" data-gallery-index="' + index + '" aria-label="View ' + escapeHtml(item.label || ('Project image ' + (index + 1))) + '">' +
-    '<img src="' + escapeHtml(item.src) + '" alt="' + escapeHtml(item.alt || project.title) + '" loading="' + (index === 0 ? 'eager' : 'lazy') + '">' +
-    '<span class="case-image-label"><small>0' + (index + 1) + '</small>' + escapeHtml(item.label || 'Project view') + '<b>↗</b></span></button>'
-  ).join('');
+  const scopeText = String(project.project_scope || project.category || 'Creative design');
+  const scopeItems = scopeText.split(/[·,/]+/).map(x => x.trim()).filter(Boolean);
+  const scope = escapeHtml(scopeText);
+  const message = encodeURIComponent('Hi NiXh Agency, I saw the ' + project.title + ' project and would like to discuss a similar design for my business.');
+  const serviceMarkup = scopeItems.map(item => '<li><span>✳</span>' + escapeHtml(item) + '</li>').join('');
+  const deliverableMarkup = deliverables.map(item => '<li><i>✓</i>' + escapeHtml(item) + '</li>').join('');
   const paletteMarkup = palette.map(color =>
     '<span class="case-swatch"><i style="--swatch:' + escapeHtml(color) + '"></i><small>' + escapeHtml(color) + '</small></span>'
   ).join('');
-  const deliverableMarkup = deliverables.map(item => '<span class="case-chip">' + escapeHtml(item) + '</span>').join('');
-  const message = encodeURIComponent('Hi NiXh Agency, I saw the ' + project.title + ' project and would like to discuss a similar design for my business.');
-  return '<div class="case-hero">' +
-    '<div class="case-hero-copy"><div class="case-eyebrow"><span>' + escapeHtml(project.category) + '</span><i></i><span>' + (project.project_year || '2026') + '</span><i></i><span>STUDIO CONCEPT</span></div>' +
-    '<h1>' + title + '<em>.</em></h1><p class="case-lead">' + escapeHtml(summary) + '</p>' +
-    '<div class="case-scope"><small>PROJECT SCOPE</small><span>' + scope + '</span></div>' +
-    '<a class="case-cta" href="https://wa.me/918957637165?text=' + message + '" target="_blank" rel="noopener">Create something like this <b>↗</b></a></div>' +
-    '<div class="case-hero-image"><img src="' + escapeHtml(primary.src) + '" alt="' + escapeHtml(primary.alt || project.title) + '"><span>01 / PROJECT OVERVIEW</span></div></div>' +
-    '<section class="case-gallery-section"><div class="case-section-heading"><div><span>01 / THE VISUALS</span><h2>See the work<br><em>up close.</em></h2></div><p>Explore the main creative, the visual identity system and the way the design translates into real-world applications.</p></div>' +
+  const galleryMarkup = secondary.map((item, index) =>
+    '<button type="button" class="case-gallery-item" data-gallery-index="' + (index + 1) + '" aria-label="View ' + escapeHtml(item.label || ('Project image ' + (index + 2))) + '">' +
+    '<img src="' + escapeHtml(item.src) + '" alt="' + escapeHtml(item.alt || project.title) + '" loading="lazy">' +
+    '<span class="case-image-label"><small>0' + (index + 2) + '</small>' + escapeHtml(item.label || 'Project application') + '<b>↗</b></span></button>'
+  ).join('');
+  return '<section class="case-hero">' +
+    '<div class="case-hero-visual">' +
+      '<img class="case-hero-background" src="' + escapeHtml(primary.src) + '" alt="' + escapeHtml(primary.alt || project.title) + '">' +
+      '<div class="case-hero-shade"></div>' +
+      '<div class="case-hero-copy">' +
+        '<button type="button" class="case-inline-back" id="caseHeroBack">← &nbsp; Back to Projects</button>' +
+        '<div class="case-eyebrow"><span>' + escapeHtml(project.category || 'Selected work') + '</span><i></i><span>' + escapeHtml(project.project_year || '2026') + '</span><i></i><span>STUDIO CONCEPT</span></div>' +
+        '<h1>' + title + '<em>®</em></h1>' +
+        '<p class="case-scope-line">' + scope + '</p>' +
+        '<p class="case-lead">' + escapeHtml(summary) + '</p>' +
+        '<div class="case-hero-actions"><a class="case-cta" href="https://wa.me/918957637165?text=' + message + '" target="_blank" rel="noopener">Discuss a similar project <b>↗</b></a>' +
+        '<button type="button" class="case-secondary-cta" data-gallery-index="0">View visual ↗</button></div>' +
+      '</div><span class="case-hero-index">01 / PROJECT OVERVIEW</span>' +
+    '</div>' +
+    '<aside class="case-overview-panel">' +
+      '<section><h2>Project Overview</h2><p>' + escapeHtml(summary) + '</p></section>' +
+      '<section><h3>Services</h3><ul class="case-service-list">' + serviceMarkup + '</ul></section>' +
+      '<section><h3>Deliverables</h3><ul class="case-deliverable-list">' + deliverableMarkup + '</ul></section>' +
+      (palette.length ? '<section><h3>Color Palette</h3><div class="case-dark-palette">' + palette.map(color => '<i title="' + escapeHtml(color) + '" style="--swatch:' + escapeHtml(color) + '"></i>').join('') + '</div></section>' : '') +
+      '<section class="case-overview-meta"><span>PROJECT TYPE</span><b>' + escapeHtml(project.category || 'Creative design') + '</b><span>YEAR</span><b>' + escapeHtml(project.project_year || '2026') + '</b></section>' +
+    '</aside></section>' +
+    '<section class="case-gallery-section"><div class="case-section-heading"><div><span>01 / THE VISUAL SYSTEM</span><h2>Made to work<br><em>in the real world.</em></h2></div><p>Explore the supporting brand applications and visual details developed for this concept.</p></div>' +
     '<div class="case-gallery-grid">' + galleryMarkup + '</div></section>' +
     '<section class="case-story"><div class="case-story-heading"><span>02 / THE THINKING</span><h2>Good design<br><em>starts with a reason.</em></h2></div>' +
     '<div class="case-story-content"><article><small>THE CHALLENGE</small><p>' + escapeHtml(project.project_challenge || 'Create a clear and distinctive visual direction that helps the brand communicate with confidence.') + '</p></article>' +
     '<article><small>THE CREATIVE APPROACH</small><p>' + escapeHtml(project.project_approach || 'A considered visual system brings together typography, colour, layout and practical applications.') + '</p></article></div></section>' +
-    '<section class="case-delivery"><div><span>03 / THE DESIGN SYSTEM</span><h2>Details that<br><em>work together.</em></h2><p>Every element is considered as part of a consistent system, so the brand feels connected wherever people meet it.</p>' +
-    '<div class="case-palette">' + paletteMarkup + '</div></div><aside><small>WHAT’S INCLUDED</small><h3>Project deliverables</h3><div class="case-chips">' + deliverableMarkup + '</div><div class="case-note">This is an independent studio concept created to demonstrate design direction and execution. It is not a commissioned client case study.</div></aside></section>' +
+    '<section class="case-delivery"><div><span>03 / THE DESIGN SYSTEM</span><h2>Details that<br><em>work together.</em></h2><p>The visual direction is designed to stay consistent across the main brand touchpoints, with a clear hierarchy and a considered use of colour, type and imagery.</p>' +
+    '<div class="case-palette">' + paletteMarkup + '</div></div><aside><small>PROJECT SCOPE</small><h3>Designed for practical use</h3><div class="case-chips">' + scopeItems.map(item => '<span class="case-chip">' + escapeHtml(item) + '</span>').join('') + '</div><div class="case-note">An independent NiXh Agency studio concept created to demonstrate creative direction and execution. It is not presented as commissioned client work.</div></aside></section>' +
     '<section class="case-bottom-cta"><span>HAVE A PROJECT WITH A SIMILAR GOAL?</span><h2>Let’s make your<br><em>next idea visible.</em></h2><a href="https://wa.me/918957637165?text=' + message + '" target="_blank" rel="noopener">Talk about your project ↗</a></section>';
 }
-
 function openProject(project, updateHistory = true) {
   if (!project || !caseView) return;
   if (!caseView.classList.contains('is-open')) lastProjectScrollY = window.scrollY;
@@ -161,6 +177,7 @@ function openProject(project, updateHistory = true) {
   caseContent.querySelectorAll('[data-gallery-index]').forEach(button => {
     button.addEventListener('click', () => openLightbox(Number(button.dataset.galleryIndex)));
   });
+  $('caseHeroBack')?.addEventListener('click', closeProjectView);
 }
 
 function hideProjectView() {
