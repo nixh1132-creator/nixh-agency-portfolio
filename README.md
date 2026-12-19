@@ -39,7 +39,7 @@ Use sharp, original exports—not screenshots of Canva or another editor.
 - Suggested file naming: `brand-project-format-v01.webp`.
 
 ## How to publish a design
-1. Open the live website and select **Agency login** in the footer.
+1. Open the live website and select **Agency dashboard** in the footer (or open `/admin.html`).
 2. Sign in using the authorised admin email and password.
 3. Enter a clear design title and choose its category.
 4. Add a short, honest description.
@@ -47,7 +47,7 @@ Use sharp, original exports—not screenshots of Canva or another editor.
 6. Optionally mark it as featured, then select **Publish to portfolio**.
 7. Confirm the new design appears in the public Work gallery.
 
-The upload interface accepts images only. Video editing, reels and motion deliverables are not offered through this portfolio uploader.
+The private dashboard includes project counts, search, image preview, upload, edit, feature/unfeature and delete controls. The upload interface accepts images only. Video editing, reels and motion deliverables are not offered through this portfolio uploader.
 
 ## Website structure
 - Primary navigation: Home, Services, Projects, About, Contact.
