@@ -5,9 +5,9 @@ const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Vgzk3Z-IVMeqEseO8kpN4A_fkb8eB8Q
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const $ = id => document.getElementById(id);
 
-const APP_VERSION = '1.0.2';
-const APP_BUILD_DATE = '2026-12-17';
-const APP_BUILD_ID = 'NIXH-AGENCY-1.0.2-20261217-002';
+const APP_VERSION = '1.1.0';
+const APP_BUILD_DATE = '2026-12-19';
+const APP_BUILD_ID = 'NIXH-AGENCY-1.1.0-20261219-001';
 document.documentElement.dataset.appVersion = APP_VERSION;
 document.documentElement.dataset.appBuildDate = APP_BUILD_DATE;
 document.documentElement.dataset.appBuildId = APP_BUILD_ID;
@@ -15,34 +15,6 @@ document.documentElement.dataset.appBuildId = APP_BUILD_ID;
 let projects = [];
 let activeCategory = 'All';
 let session = null;
-
-/* Fictional, self-initiated portfolio studies. These are clearly labelled as studio concepts. */
-const conceptProjects = [
-  {title:'Glow Theory',category:'Branding',deliverable:'Brand identity · Packaging',variant:'art-glow',description:'A warm, modern skincare brand direction with a calm editorial look.',visual:'<div class="concept-topline"><span>GLOW THEORY</span><span>01 / BRAND</span></div><div class="glow-pill"><i>GLOW</i></div><div><div class="concept-sub">SKINCARE, SIMPLIFIED</div><div class="concept-title">GLOW<br>BEYOND.</div></div><div class="concept-foot"><span>VISUAL IDENTITY</span><span>STUDIO CONCEPT</span></div>'},
-  {title:'Daybreak Coffee',category:'Food & café',deliverable:'Café campaign · Menu',variant:'art-daybreak',description:'A bright café campaign concept with a confident typographic style.',visual:'<div class="concept-topline"><span>DAYBREAK / COFFEE CLUB</span><span>02</span></div><div class="sun-disc"></div><div><div class="concept-sub">YOUR DAILY LITTLE RESET</div><div class="concept-title">GOOD<br><span>MORNING.</span></div></div><div class="concept-foot"><span>CAFÉ CAMPAIGN</span><span>STUDIO CONCEPT</span></div>'},
-  {title:'FORM Objects',category:'Product & ads',deliverable:'Product launch · Ad creative',variant:'art-form',description:'A minimal product launch visual for a design-led homeware label.',visual:'<div class="concept-topline"><span>FORM / OBJECTS</span><span>03</span></div><div class="form-blob"></div><div><div class="concept-sub">EVERYDAY, RECONSIDERED</div><div class="concept-title">FORM<br>FOLLOWS<br>FEELING.</div></div><div class="concept-foot"><span>PRODUCT CAMPAIGN</span><span>STUDIO CONCEPT</span></div>'},
-  {title:'The Market Edit',category:'Social media',deliverable:'Social campaign · Carousel',variant:'art-market',description:'A static social campaign concept for a contemporary lifestyle label.',visual:'<div class="concept-topline"><span>THE MARKET EDIT</span><span>04 / SOCIAL</span></div><div class="market-circle"></div><div><div class="concept-sub">A FRESH POINT OF VIEW</div><div class="concept-title">THE<br>NEW<br>EDIT.</div></div><div class="concept-foot"><span>SOCIAL CAMPAIGN</span><span>STUDIO CONCEPT</span></div>'},
-  {title:'Atelier North',category:'Business design',deliverable:'Stationery · Editorial design',variant:'art-atelier',description:'A considered editorial identity for an independent creative business.',visual:'<div class="concept-topline"><span>ATELIER NORTH</span><span>05</span></div><div class="atelier-line"></div><div><div class="concept-sub">MADE WITH INTENTION</div><div class="concept-title">LESS,<br>BETTER.</div></div><div class="concept-foot"><span>BRAND COLLATERAL</span><span>STUDIO CONCEPT</span></div>'},
-  {title:'Nova Studio',category:'Web concepts',deliverable:'Landing page · Digital direction',variant:'art-nova',description:'A bold digital landing-page direction for a modern creative label.',visual:'<div class="concept-topline"><span>NOVA / DIGITAL</span><span>06</span></div><div class="nova-star"></div><div><div class="concept-sub">A DIFFERENT KIND OF CREATIVE</div><div class="concept-title">MAKE<br>ROOM.</div></div><div class="concept-foot"><span>WEB DIRECTION</span><span>STUDIO CONCEPT</span></div>'},
-  {title:'NOOR Botanics',category:'Branding',deliverable:'Identity system · Labels',variant:'art-noor',description:'A botanical identity and label direction built around natural textures.',visual:'<div class="concept-topline"><span>NOOR BOTANICS</span><span>07 / IDENTITY</span></div><div class="noor-leaf"></div><div><div class="concept-sub">ROOTED IN RITUAL</div><div class="concept-title">NATURE<br>IN FORM.</div></div><div class="concept-foot"><span>BRAND SYSTEM</span><span>STUDIO CONCEPT</span></div>'},
-  {title:'Rivet Athletics',category:'Branding',deliverable:'Brand mark · Sports identity',variant:'art-rivet',description:'A bold performance brand identity with a high-energy visual system.',visual:'<div class="concept-topline"><span>RIVET / ATHLETICS</span><span>08</span></div><div class="rivet-rings"></div><div><div class="concept-sub">BUILT TO MOVE</div><div class="concept-title">NO<br>OFF<br>SWITCH.</div></div><div class="concept-foot"><span>IDENTITY STUDY</span><span>STUDIO CONCEPT</span></div>'},
-  {title:'Crumb & Co.',category:'Food & café',deliverable:'Bakery identity · Packaging',variant:'art-crumb',description:'A friendly bakery brand with warm packaging and menu applications.',visual:'<div class="concept-topline"><span>CRUMB & CO.</span><span>09 / BAKERY</span></div><div class="crumb-shape"></div><div><div class="concept-sub">FRESH FROM THE OVEN</div><div class="concept-title">A LITTLE<br>JOY DAILY.</div></div><div class="concept-foot"><span>PACKAGING DESIGN</span><span>STUDIO CONCEPT</span></div>'},
-  {title:'Saffron Table',category:'Food & café',deliverable:'Restaurant menu · Launch post',variant:'art-saffron',description:'A refined dining identity direction with a menu-led visual language.',visual:'<div class="concept-topline"><span>SAFFRON TABLE</span><span>10 / DINING</span></div><div class="saffron-sun"></div><div><div class="concept-sub">GATHER AROUND GOOD FOOD</div><div class="concept-title">THE<br>SHARED<br>TABLE.</div></div><div class="concept-foot"><span>MENU & CAMPAIGN</span><span>STUDIO CONCEPT</span></div>'},
-  {title:'Pulse Fitness',category:'Social media',deliverable:'Social posts · Story set',variant:'art-pulse',description:'A high-impact social campaign system for a neighbourhood fitness studio.',visual:'<div class="concept-topline"><span>PULSE / FITNESS CLUB</span><span>11 / SOCIAL</span></div><div class="pulse-wave"></div><div><div class="concept-sub">SHOW UP FOR YOURSELF</div><div class="concept-title">FIND<br>YOUR<br>PACE.</div></div><div class="concept-foot"><span>SOCIAL CAMPAIGN</span><span>STUDIO CONCEPT</span></div>'},
-  {title:'Sunday Market',category:'Social media',deliverable:'Campaign key visual · Carousel',variant:'art-sunday',description:'A playful weekend market campaign with a colourful editorial system.',visual:'<div class="concept-topline"><span>SUNDAY MARKET</span><span>12 / CAMPAIGN</span></div><div class="sunday-orbs"></div><div><div class="concept-sub">GOOD FINDS, GOOD TIMES</div><div class="concept-title">MEET ME<br>OUTSIDE.</div></div><div class="concept-foot"><span>CAMPAIGN DESIGN</span><span>STUDIO CONCEPT</span></div>'},
-  {title:'Solace SPF',category:'Product & ads',deliverable:'Product ad · Launch creative',variant:'art-solace',description:'A clean sun-care product advertisement and launch visual direction.',visual:'<div class="concept-topline"><span>SOLACE / DAILY SPF</span><span>13 / PRODUCT</span></div><div class="solace-bottle"><i>SPF 50</i></div><div><div class="concept-sub">SUN, MEET YOUR MATCH</div><div class="concept-title">STAY IN<br>THE LIGHT.</div></div><div class="concept-foot"><span>PRODUCT ADVERTISING</span><span>STUDIO CONCEPT</span></div>'},
-  {title:'Kairo Audio',category:'Product & ads',deliverable:'Tech product visual · Ad',variant:'art-kairo',description:'A premium product-ad concept for a modern audio and accessories brand.',visual:'<div class="concept-topline"><span>KAIRO / AUDIO</span><span>14 / TECH</span></div><div class="kairo-headphones"></div><div><div class="concept-sub">FIND YOUR FREQUENCY</div><div class="concept-title">SOUND<br>IN FORM.</div></div><div class="concept-foot"><span>PRODUCT CAMPAIGN</span><span>STUDIO CONCEPT</span></div>'},
-  {title:'Morrow Fragrance',category:'Product & ads',deliverable:'Packaging · Product poster',variant:'art-morrow',description:'An understated fragrance campaign exploring shape, tone and packaging.',visual:'<div class="concept-topline"><span>MORROW / PARFUM</span><span>15 / OBJECT</span></div><div class="morrow-bottle"><i>MORROW</i></div><div><div class="concept-sub">A SCENT TO REMEMBER</div><div class="concept-title">AFTER<br>HOURS.</div></div><div class="concept-foot"><span>PACKAGING STUDY</span><span>STUDIO CONCEPT</span></div>'},
-  {title:'Loom & Line',category:'Business design',deliverable:'Lookbook · Business stationery',variant:'art-loom',description:'A tactile textile-business collateral direction with editorial typography.',visual:'<div class="concept-topline"><span>LOOM & LINE</span><span>16 / COLLATERAL</span></div><div class="loom-weave"></div><div><div class="concept-sub">TEXTURE TELLS A STORY</div><div class="concept-title">MADE<br>TO LAST.</div></div><div class="concept-foot"><span>LOOKBOOK DESIGN</span><span>STUDIO CONCEPT</span></div>'},
-  {title:'Petal House',category:'Business design',deliverable:'Florist identity · Price card',variant:'art-petal',description:'A gentle boutique florist identity with cards and packaging applications.',visual:'<div class="concept-topline"><span>PETAL HOUSE</span><span>17 / RETAIL</span></div><div class="petal-flower"></div><div><div class="concept-sub">FLOWERS FOR EVERY DAY</div><div class="concept-title">LET IT<br>BLOOM.</div></div><div class="concept-foot"><span>RETAIL COLLATERAL</span><span>STUDIO CONCEPT</span></div>'},
-  {title:'Field Notes Co.',category:'Business design',deliverable:'Brochure · Editorial system',variant:'art-field',description:'A practical stationery and brochure concept with a structured grid system.',visual:'<div class="concept-topline"><span>FIELD NOTES CO.</span><span>18 / PRINT</span></div><div class="field-paper"><span>FN.</span></div><div><div class="concept-sub">THOUGHTS, WELL KEPT</div><div class="concept-title">MAKE<br>NOTE.</div></div><div class="concept-foot"><span>PRINT COLLATERAL</span><span>STUDIO CONCEPT</span></div>'},
-  {title:'Orbit Pay',category:'Web concepts',deliverable:'Fintech landing page · UI direction',variant:'art-orbit',description:'A clear, modern landing-page direction for a fictional payments app.',visual:'<div class="concept-topline"><span>ORBIT / PAY</span><span>19 / DIGITAL</span></div><div class="orbit-device"><i>₹ 12,450</i><small>YOUR MONEY, IN MOTION</small></div><div><div class="concept-sub">PAYMENTS, SIMPLIFIED</div><div class="concept-title">MOVE<br>SMARTER.</div></div><div class="concept-foot"><span>DIGITAL PRODUCT</span><span>STUDIO CONCEPT</span></div>'},
-  {title:'SkillSpring',category:'Web concepts',deliverable:'Education website · Landing page',variant:'art-skill',description:'An approachable education platform landing page with clear information hierarchy.',visual:'<div class="concept-topline"><span>SKILLSPRING / LEARN</span><span>20 / WEB</span></div><div class="skill-books"></div><div><div class="concept-sub">GROW AT YOUR OWN PACE</div><div class="concept-title">LEARN<br>WHAT’S<br>NEXT.</div></div><div class="concept-foot"><span>WEBSITE CONCEPT</span><span>STUDIO CONCEPT</span></div>'},
-  {title:'Maison Form',category:'Web concepts',deliverable:'Interior portfolio · Web direction',variant:'art-maison',description:'A restrained digital portfolio direction for a fictional interiors practice.',visual:'<div class="concept-topline"><span>MAISON FORM</span><span>21 / DIGITAL</span></div><div class="maison-arch"></div><div><div class="concept-sub">SPACES WITH SOUL</div><div class="concept-title">ROOM<br>TO FEEL.</div></div><div class="concept-foot"><span>WEB DIRECTION</span><span>STUDIO CONCEPT</span></div>'},
-  {title:'Greenroom Café',category:'Food & café',deliverable:'Menu system · Takeaway packaging',variant:'art-greenroom',description:'A fresh café menu and takeaway packaging direction with botanical cues.',visual:'<div class="concept-topline"><span>GREENROOM CAFÉ</span><span>22 / HOSPITALITY</span></div><div class="greenroom-cup"><i>GR</i></div><div><div class="concept-sub">SIP SLOW. FEEL GOOD.</div><div class="concept-title">YOUR<br>GREEN<br>PAUSE.</div></div><div class="concept-foot"><span>MENU & PACKAGING</span><span>STUDIO CONCEPT</span></div>'},
-  {title:'Atlas Cycles',category:'Social media',deliverable:'Launch campaign · Static posts',variant:'art-atlas',description:'A dynamic static campaign concept for an urban cycling label.',visual:'<div class="concept-topline"><span>ATLAS / CYCLES</span><span>23 / SOCIAL</span></div><div class="atlas-wheel"></div><div><div class="concept-sub">TAKE THE LONG WAY HOME</div><div class="concept-title">OWN<br>THE<br>ROUTE.</div></div><div class="concept-foot"><span>CAMPAIGN GRAPHICS</span><span>STUDIO CONCEPT</span></div>'},
-  {title:'CloudNine Living',category:'Product & ads',deliverable:'E-commerce product creative · Ad set',variant:'art-cloud',description:'A soft, premium product-promotion direction for a home and lifestyle store.',visual:'<div class="concept-topline"><span>CLOUDNINE / LIVING</span><span>24 / E-COMMERCE</span></div><div class="cloud-object"></div><div><div class="concept-sub">COMFORT, CONSIDERED</div><div class="concept-title">LIVE<br>LIGHT.</div></div><div class="concept-foot"><span>PRODUCT PROMOTION</span><span>STUDIO CONCEPT</span></div>'}
-];
 
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -60,7 +32,7 @@ async function loadProjects() {
     projects = [];
     renderProjects();
     const note = $('projectNote');
-    if (note) note.textContent = 'Preview concepts are shown while the portfolio connection is unavailable.';
+    if (note) note.textContent = 'The project library is temporarily unavailable. Please try again shortly.';
     return;
   }
 
@@ -77,50 +49,187 @@ async function loadProjects() {
   projects = Array.from(uniqueProjects.values());
   renderProjects();
   if (session) renderAdminProjects();
+  syncProjectRoute();
+}
+
+function projectSlug(project) {
+  return project.project_slug || String(project.title || 'project')
+    .toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
 
 function renderProjects() {
-  const source = projects.length
-    ? projects.map(project => ({
-        ...project,
-        isConcept: String(project.description || '').startsWith('Studio concept —')
-      }))
-    : conceptProjects.map(project => ({ ...project, isConcept: true }));
+  const source = projects.map(project => ({
+    ...project,
+    isConcept: String(project.description || '').startsWith('Studio concept —')
+  }));
   const list = activeCategory === 'All'
     ? source
     : source.filter(project => project.category === activeCategory);
 
   $('allCount').textContent = String(source.length).padStart(2, '0');
-  $('workCount').textContent = projects.length
-    ? String(projects.length).padStart(2, '0') + ' STUDIO CONCEPTS'
-    : String(conceptProjects.length).padStart(2, '0') + ' PREVIEW CONCEPTS';
+  $('workCount').textContent = String(source.length).padStart(2, '0') + ' SELECTED PROJECTS';
   if ($('projectNote')) {
-    $('projectNote').textContent = 'All displayed samples are self-initiated fictional studio concepts, not commissioned client work. Real client work will be identified separately.';
+    $('projectNote').textContent = 'Studio concepts are original, self-initiated explorations created by NiXh Agency. They demonstrate our design approach and are not presented as commissioned client work.';
   }
 
   if (!list.length) {
-    $('projectGrid').innerHTML = '<div class="empty-state">No projects in this category yet.</div>';
+    $('projectGrid').innerHTML = projects.length
+      ? '<div class="empty-state">No projects in this category yet.</div>'
+      : '<div class="empty-state"><p>Our selected work is being prepared.</p><p>Get in touch and tell us what you are building.</p></div>';
     return;
   }
 
   $('projectGrid').innerHTML = list.map((project, index) => {
-    const visual = project.isConcept && project.visual
-      ? '<div class="concept-art ' + project.variant + '">' + project.visual + '</div>'
-      : '<img loading="lazy" src="' + escapeHtml(project.image_url) + '" alt="' + escapeHtml(project.alt_text || project.title) + '">';
-    const marker = (project.isConcept || String(project.description || '').startsWith('Studio concept —'))
-      ? 'STUDIO CONCEPT'
-      : (project.is_featured ? 'FEATURED PROJECT' : 'PUBLISHED WORK');
+    const imageUrl = project.image_url || (Array.isArray(project.project_gallery) && project.project_gallery[0]?.src) || '';
+    const summary = String(project.description || '').replace(/^Studio concept\\s+—\\s*/i, '');
+    const marker = project.isConcept ? 'STUDIO CONCEPT' : (project.is_featured ? 'FEATURED PROJECT' : 'PUBLISHED WORK');
     return '<article class="project-card">' +
-      '<div class="project-image">' + visual +
-      '<span class="project-number">' + String(index + 1).padStart(2, '0') + ' · ' + marker + '</span></div>' +
+      '<button class="project-open" type="button" data-open-project="' + escapeHtml(project.id) + '" aria-label="Open case study: ' + escapeHtml(project.title) + '">' +
+      '<div class="project-image"><img loading="lazy" decoding="async" src="' + escapeHtml(imageUrl) + '" alt="' + escapeHtml(project.alt_text || project.title) + '">' +
+      '<span class="project-number">' + String(index + 1).padStart(2, '0') + ' · ' + marker + '</span>' +
+      '<span class="project-view-label">VIEW CASE STUDY ↗</span></div>' +
       '<div class="project-meta"><div><h3>' + escapeHtml(project.title) + '</h3>' +
       '<p>' + escapeHtml(project.category) + '</p>' +
-      (project.deliverable ? '<span class="project-deliverable">' + escapeHtml(project.deliverable) + '</span>' : '') +
+      (project.project_scope ? '<span class="project-deliverable">' + escapeHtml(project.project_scope) + '</span>' : '') +
       '</div><span class="project-arrow">↗</span></div>' +
-      (project.description ? '<p class="project-description">' + escapeHtml(String(project.description).replace(/^Studio concept\\s+—\\s*/i, '')) + '</p>' : '') +
-      '</article>';
+      (summary ? '<p class="project-description">' + escapeHtml(summary) + '</p>' : '') +
+      '</button></article>';
   }).join('');
 }
+
+const caseView = $('projectDetail');
+const caseContent = $('caseContent');
+const imageLightbox = $('imageLightbox');
+let activeGallery = [];
+let activeGalleryIndex = 0;
+let lastProject = null;
+
+function buildCaseStudy(project) {
+  const gallery = Array.isArray(project.project_gallery) && project.project_gallery.length
+    ? project.project_gallery
+    : [{src: project.image_url, alt: project.alt_text || project.title, label: 'Project overview'}];
+  const safeGallery = gallery.filter(item => item && item.src);
+  const primary = safeGallery[0] || {src: project.image_url, alt: project.title, label: 'Project overview'};
+  const deliverables = Array.isArray(project.project_deliverables) ? project.project_deliverables : [];
+  const palette = Array.isArray(project.project_palette) ? project.project_palette : [];
+  const summary = String(project.description || '').replace(/^Studio concept\\s+—\\s*/i, '');
+  const title = escapeHtml(project.title || 'Selected project');
+  const slug = projectSlug(project);
+  const scope = escapeHtml(project.project_scope || project.category || 'Creative design');
+  const galleryMarkup = safeGallery.map((item, index) =>
+    '<button type="button" class="case-gallery-item ' + (index === 0 ? 'case-gallery-main' : '') + '" data-gallery-index="' + index + '" aria-label="View ' + escapeHtml(item.label || ('Project image ' + (index + 1))) + '">' +
+    '<img src="' + escapeHtml(item.src) + '" alt="' + escapeHtml(item.alt || project.title) + '" loading="' + (index === 0 ? 'eager' : 'lazy') + '">' +
+    '<span class="case-image-label"><small>0' + (index + 1) + '</small>' + escapeHtml(item.label || 'Project view') + '<b>↗</b></span></button>'
+  ).join('');
+  const paletteMarkup = palette.map(color =>
+    '<span class="case-swatch"><i style="--swatch:' + escapeHtml(color) + '"></i><small>' + escapeHtml(color) + '</small></span>'
+  ).join('');
+  const deliverableMarkup = deliverables.map(item => '<span class="case-chip">' + escapeHtml(item) + '</span>').join('');
+  const message = encodeURIComponent('Hi NiXh Agency, I saw the ' + project.title + ' project and would like to discuss a similar design for my business.');
+  return '<div class="case-hero">' +
+    '<div class="case-hero-copy"><div class="case-eyebrow"><span>' + escapeHtml(project.category) + '</span><i></i><span>' + (project.project_year || '2026') + '</span><i></i><span>STUDIO CONCEPT</span></div>' +
+    '<h1>' + title + '<em>.</em></h1><p class="case-lead">' + escapeHtml(summary) + '</p>' +
+    '<div class="case-scope"><small>PROJECT SCOPE</small><span>' + scope + '</span></div>' +
+    '<a class="case-cta" href="https://wa.me/918957637165?text=' + message + '" target="_blank" rel="noopener">Create something like this <b>↗</b></a></div>' +
+    '<div class="case-hero-image"><img src="' + escapeHtml(primary.src) + '" alt="' + escapeHtml(primary.alt || project.title) + '"><span>01 / PROJECT OVERVIEW</span></div></div>' +
+    '<section class="case-gallery-section"><div class="case-section-heading"><div><span>01 / THE VISUALS</span><h2>See the work<br><em>up close.</em></h2></div><p>Explore the main creative, the visual identity system and the way the design translates into real-world applications.</p></div>' +
+    '<div class="case-gallery-grid">' + galleryMarkup + '</div></section>' +
+    '<section class="case-story"><div class="case-story-heading"><span>02 / THE THINKING</span><h2>Good design<br><em>starts with a reason.</em></h2></div>' +
+    '<div class="case-story-content"><article><small>THE CHALLENGE</small><p>' + escapeHtml(project.project_challenge || 'Create a clear and distinctive visual direction that helps the brand communicate with confidence.') + '</p></article>' +
+    '<article><small>THE CREATIVE APPROACH</small><p>' + escapeHtml(project.project_approach || 'A considered visual system brings together typography, colour, layout and practical applications.') + '</p></article></div></section>' +
+    '<section class="case-delivery"><div><span>03 / THE DESIGN SYSTEM</span><h2>Details that<br><em>work together.</em></h2><p>Every element is considered as part of a consistent system, so the brand feels connected wherever people meet it.</p>' +
+    '<div class="case-palette">' + paletteMarkup + '</div></div><aside><small>WHAT’S INCLUDED</small><h3>Project deliverables</h3><div class="case-chips">' + deliverableMarkup + '</div><div class="case-note">This is an independent studio concept created to demonstrate design direction and execution. It is not a commissioned client case study.</div></aside></section>' +
+    '<section class="case-bottom-cta"><span>HAVE A PROJECT WITH A SIMILAR GOAL?</span><h2>Let’s make your<br><em>next idea visible.</em></h2><a href="https://wa.me/918957637165?text=' + message + '" target="_blank" rel="noopener">Talk about your project ↗</a></section>';
+}
+
+function openProject(project, updateHistory = true) {
+  if (!project || !caseView) return;
+  lastProject = project;
+  caseContent.innerHTML = buildCaseStudy(project);
+  activeGallery = (Array.isArray(project.project_gallery) && project.project_gallery.length)
+    ? project.project_gallery.filter(item => item && item.src)
+    : [{src: project.image_url, alt: project.alt_text || project.title, label: 'Project overview'}];
+  caseView.classList.add('is-open');
+  caseView.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('case-open');
+  if (updateHistory) {
+    history.pushState({projectSlug: projectSlug(project)}, '', '#project/' + projectSlug(project));
+  }
+  window.scrollTo({top: 0, behavior: 'instant'});
+  caseContent.querySelectorAll('[data-gallery-index]').forEach(button => {
+    button.addEventListener('click', () => openLightbox(Number(button.dataset.galleryIndex)));
+  });
+}
+
+function hideProjectView() {
+  if (!caseView) return;
+  caseView.classList.remove('is-open');
+  caseView.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('case-open');
+  closeLightbox();
+}
+
+function closeProjectView() {
+  if (location.hash.startsWith('#project/')) history.back();
+  else hideProjectView();
+}
+
+function syncProjectRoute() {
+  const match = location.hash.match(/^#project\/([^/?#]+)/);
+  if (!match) {
+    if (caseView?.classList.contains('is-open')) hideProjectView();
+    return;
+  }
+  const slug = decodeURIComponent(match[1]);
+  const project = projects.find(item => projectSlug(item) === slug || item.id === slug);
+  if (project && (!caseView.classList.contains('is-open') || projectSlug(lastProject || {}) !== slug)) {
+    openProject(project, false);
+  }
+}
+
+function openLightbox(index) {
+  if (!activeGallery.length) return;
+  activeGalleryIndex = (index + activeGallery.length) % activeGallery.length;
+  const item = activeGallery[activeGalleryIndex];
+  $('lightboxImage').src = item.src;
+  $('lightboxImage').alt = item.alt || 'Project image';
+  $('lightboxCaption').textContent = (item.label || 'Project image') + ' · ' + (activeGalleryIndex + 1) + ' / ' + activeGallery.length;
+  imageLightbox.classList.add('is-open');
+  imageLightbox.setAttribute('aria-hidden', 'false');
+}
+
+function closeLightbox() {
+  if (!imageLightbox) return;
+  imageLightbox.classList.remove('is-open');
+  imageLightbox.setAttribute('aria-hidden', 'true');
+}
+
+function stepLightbox(direction) {
+  if (imageLightbox.classList.contains('is-open')) openLightbox(activeGalleryIndex + direction);
+}
+
+$('projectGrid').addEventListener('click', event => {
+  const button = event.target.closest('[data-open-project]');
+  if (!button) return;
+  const project = projects.find(item => item.id === button.dataset.openProject);
+  if (project) openProject(project, true);
+});
+
+$('caseBack').addEventListener('click', closeProjectView);
+$('imageLightbox').addEventListener('click', event => {
+  if (event.target === imageLightbox) closeLightbox();
+});
+$('lightboxClose').addEventListener('click', closeLightbox);
+$('lightboxPrev').addEventListener('click', () => stepLightbox(-1));
+$('lightboxNext').addEventListener('click', () => stepLightbox(1));
+window.addEventListener('popstate', syncProjectRoute);
+window.addEventListener('hashchange', syncProjectRoute);
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    if (imageLightbox.classList.contains('is-open')) closeLightbox();
+    else if (caseView.classList.contains('is-open')) closeProjectView();
+  }
+});
 
 $('filters').addEventListener('click', event => {
   const button = event.target.closest('[data-category]');
@@ -315,6 +424,7 @@ $('uploadForm').addEventListener('submit', async event => {
   $('uploadForm').reset();
   $('adminMessage').textContent = 'Published successfully.';
   await loadProjects();
+syncProjectRoute();
   renderAdminProjects();
 });
 
@@ -330,7 +440,7 @@ async function deleteProject(id) {
   }
 
   // GitHub-hosted concept artwork lives in the repository, not Supabase Storage.
-  if (project.image_path && !project.image_path.startsWith('assets/portfolio/')) {
+  if (project.image_path && !project.image_path.startsWith('assets/')) {
     await supabase.storage.from('nixh-portfolio').remove([project.image_path]);
   }
   await loadProjects();
