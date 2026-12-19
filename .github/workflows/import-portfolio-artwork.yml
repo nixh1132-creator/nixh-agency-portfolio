@@ -17,30 +17,44 @@ jobs:
         with:
           persist-credentials: true
 
-      - name: Download portfolio artwork
+      - name: Download and optimize portfolio artwork
         env:
           MANIFEST: assets/work-import-manifest.json
         run: |
+          python3 -m pip install --quiet Pillow
           python3 - <<'PY'
           import json, os, pathlib, urllib.request
+          from PIL import Image
           manifest = json.load(open(os.environ["MANIFEST"], encoding="utf-8"))
+          root = pathlib.Path("assets/work")
+          root.mkdir(parents=True, exist_ok=True)
+          for old in root.glob("*.png"):
+              old.unlink()
           for item in manifest:
               req = urllib.request.Request(item["url"], headers={"User-Agent": "NiXh-Agency-Portfolio-Importer"})
               with urllib.request.urlopen(req, timeout=90) as response:
                   data = response.read()
-              if len(data) < 1000 or not data.startswith(b"\x89PNG\r\n\x1a\n"):
-                  raise SystemExit(f"Invalid PNG payload for {item['path']} ({len(data)} bytes)")
+              if len(data) < 1000 or not data.startswith(b"\\xff\\xd8\\xff"):
+                  raise SystemExit(f"Invalid JPEG payload for {item['path']} ({len(data)} bytes)")
               target = pathlib.Path(item["path"])
               target.parent.mkdir(parents=True, exist_ok=True)
-              target.write_bytes(data)
-              print(f"Saved {target}: {len(data)} bytes")
+              tmp = target.with_suffix(".download.jpg")
+              tmp.write_bytes(data)
+              image = Image.open(tmp).convert("RGB")
+              image.thumbnail((960, 640), Image.Resampling.LANCZOS)
+              image.save(target, "WEBP", quality=78, method=6)
+              tmp.unlink()
+              # Manifest path ends in .jpg, but the optimized file is .webp.
+              target.unlink(missing_ok=True)
+              target = target.with_suffix(".webp")
+              print(f"Saved {target}: {target.stat().st_size} bytes")
           PY
 
-      - name: Commit downloaded artwork
+      - name: Commit optimized artwork
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/work/*.png
+          git add -A assets/work
           git diff --cached --quiet && exit 0
-          git commit -m "Add finished visual portfolio artwork"
+          git commit -m "Replace draft assets with optimized portfolio artwork"
           git push
