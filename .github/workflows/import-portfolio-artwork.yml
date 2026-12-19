@@ -1,0 +1,46 @@
+name: Import portfolio artwork
+
+on:
+  push:
+    paths:
+      - "assets/work-import-manifest.json"
+
+permissions:
+  contents: write
+
+jobs:
+  import-artwork:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Download portfolio artwork
+        env:
+          MANIFEST: assets/work-import-manifest.json
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, urllib.request
+          manifest = json.load(open(os.environ["MANIFEST"], encoding="utf-8"))
+          for item in manifest:
+              req = urllib.request.Request(item["url"], headers={"User-Agent": "NiXh-Agency-Portfolio-Importer"})
+              with urllib.request.urlopen(req, timeout=90) as response:
+                  data = response.read()
+              if len(data) < 1000 or not data.startswith(b"\x89PNG\r\n\x1a\n"):
+                  raise SystemExit(f"Invalid PNG payload for {item['path']} ({len(data)} bytes)")
+              target = pathlib.Path(item["path"])
+              target.parent.mkdir(parents=True, exist_ok=True)
+              target.write_bytes(data)
+              print(f"Saved {target}: {len(data)} bytes")
+          PY
+
+      - name: Commit downloaded artwork
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/work/*.png
+          git diff --cached --quiet && exit 0
+          git commit -m "Add finished visual portfolio artwork"
+          git push
