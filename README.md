@@ -5,9 +5,9 @@ Public portfolio and private image-upload dashboard for NiXh Agency.
 
 ## Application version
 - Brand: **NiXh Agency**
-- App version: **1.0.2** (Semantic Versioning)
-- Build date: **2026-12-17**
-- Build ID: `NIXH-AGENCY-1.0.2-20261217-001`
+- App version: **1.0.3** (Semantic Versioning)
+- Build date: **2026-12-19**
+- Build ID: `NIXH-AGENCY-1.0.3-20261219-001`
 - The same version and build identifiers are exposed in the page metadata and the live document's `data-app-version`, `data-app-build-date`, and `data-app-build-id` attributes.
 
 ## Live website
