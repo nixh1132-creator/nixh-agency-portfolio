@@ -365,3 +365,17 @@ body.case-open{overflow:hidden}
   .case-gallery-grid{grid-template-columns:1fr}
   .case-gallery-main{grid-column:auto}
 }
+
+
+/* 1.1.1 — keep high-resolution 16:9 case-study artwork fully visible */
+.case-gallery-item img{
+  display:block;width:100%;height:auto;aspect-ratio:16/9;
+  min-height:0;max-height:none;object-fit:cover;background:#151513;
+}
+.case-gallery-main img{min-height:0;max-height:none}
+@media(max-width:760px){
+  .case-gallery-item img{
+    height:auto;aspect-ratio:16/9;min-height:0;max-height:none;object-fit:cover;
+  }
+  .case-gallery-main img{min-height:0;max-height:none}
+}
